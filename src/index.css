@@ -1,0 +1,58 @@
+@import 'leaflet/dist/leaflet.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-light-background text-light-on-background font-body antialiased;
+  }
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+/* Stitch-aligned minimalist styling for React Leaflet map container */
+.ecoguard-leaflet-map {
+  background-color: #f2f4ef;
+  font-family: 'Inter', sans-serif;
+}
+
+/* Soft botanical-neutral tone for OpenStreetMap tiles to match EcoGuard AI palette */
+.ecoguard-leaflet-map .leaflet-tile-pane {
+  filter: saturate(0.72) contrast(0.96) brightness(1.02);
+}
+
+.ecoguard-site-marker {
+  background: transparent;
+  border: none;
+}
+
+.ecoguard-leaflet-map .leaflet-tooltip {
+  background-color: #ffffff;
+  border: 1px solid #c1c8c2;
+  border-radius: 8px;
+  color: #1a1c1a;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  box-shadow: 0 4px 16px rgba(26, 28, 26, 0.06);
+  padding: 6px 10px;
+}
+
+.ecoguard-leaflet-map .leaflet-tooltip-top::before {
+  border-top-color: #c1c8c2;
+}

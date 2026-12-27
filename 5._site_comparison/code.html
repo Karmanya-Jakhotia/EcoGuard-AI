@@ -1,0 +1,314 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Site Comparison — EcoGuard AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sage-tint': '#E3F5E9',
+        'risk-low': '#1B6B46',
+        'on-risk-low': '#FFFFFF',
+        'risk-low-container': '#E3F5E9',
+        'on-risk-low-container': '#0E3727',
+        'risk-moderate': '#8A5300',
+        'on-risk-moderate': '#FFFFFF',
+        'risk-moderate-container': '#FFF0D6',
+        'on-risk-moderate-container': '#4A2B00',
+        'risk-high': '#BA1A1A',
+        'on-risk-high': '#FFFFFF',
+        'risk-high-container': '#FFDAD6',
+        'on-risk-high-container': '#690005',
+        'light-primary': '#1B4332',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D5E7DB',
+        'light-on-primary-container': '#0E3727',
+        'light-secondary': '#526259',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EBF3EC',
+        'light-on-secondary-container': '#25342C',
+        'light-tertiary': '#3F6653',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#690005',
+        'light-background': '#F9FAF6',
+        'light-on-background': '#1A1C1A',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#1A1C1A',
+        'light-surface-container-low': '#F3F4F1',
+        'light-surface-container': '#EEEEEB',
+        'light-surface-container-high': '#E5E7E3',
+        'light-surface-variant': '#DDE4DE',
+        'light-on-surface-variant': '#414844',
+        'light-outline': '#717973',
+        'light-outline-variant': '#C1C8C2',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.96px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.48px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.42px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.22px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'drawer-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'drawer-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'drawer-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Compact Top Navigation -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-surface-variant">
+      <div class="max-w-[1200px] mx-auto px-page-margin h-16 flex items-center justify-between gap-6">
+        <a href="../landing/LandingPage.html" class="inline-flex items-center gap-2.5 text-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded">
+          <span class="w-8 h-8 rounded bg-light-primary text-light-on-primary inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">eco</span>
+          </span>
+          <span class="font-headline text-title-md text-light-on-surface tracking-tight" data-design-text-token="title-md">EcoGuard AI</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="flex items-center gap-8">
+          <a href="../landing/LandingPage.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change py-1" data-design-text-token="label-lg">Home</a>
+          <a href="../explore-pune/ExplorePune.html" class="font-label text-label-lg text-light-primary border-b-2 border-light-primary py-1" data-design-text-token="label-lg">Explore</a>
+          <a href="../landing/LandingPage.html#about" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change py-1" data-design-text-token="label-lg">About</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-[1200px] w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-8">
+      <div class="flex flex-wrap items-start justify-between gap-4">
+        <div class="flex flex-col gap-2">
+          <a href="../explore-pune/ExplorePune.html" class="inline-flex items-center gap-1.5 font-label text-label-md text-light-primary hover:underline w-fit">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-md">Back to Pune Map</span>
+          </a>
+          <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Site Comparison</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+            Compare environmental vulnerability and baseline conditions across two or three Pune locations.
+          </p>
+        </div>
+
+        <span data-component-id="badge-neutral" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container">
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Illustrative Baseline Data</span>
+        </span>
+      </div>
+
+      <!-- Site Selector Controls -->
+      <section aria-label="Select locations to compare" class="bg-light-surface border border-light-surface-variant rounded-md p-gutter-lg grid grid-cols-1 md:grid-cols-3 gap-4">
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Location 1</span>
+          <select id="site-1" onchange="updateComparison()" class="rounded border border-light-outline-variant bg-light-surface px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            <option value="hinjewadi" selected>Hinjewadi Phase II</option>
+            <option value="kharadi">Kharadi EON Zone</option>
+            <option value="chakan">Chakan MIDC</option>
+            <option value="magarpatta">Magarpatta / Hadapsar</option>
+            <option value="baner">Baner–Balewadi</option>
+          </select>
+        </label>
+
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Location 2</span>
+          <select id="site-2" onchange="updateComparison()" class="rounded border border-light-outline-variant bg-light-surface px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            <option value="hinjewadi">Hinjewadi Phase II</option>
+            <option value="kharadi" selected>Kharadi EON Zone</option>
+            <option value="chakan">Chakan MIDC</option>
+            <option value="magarpatta">Magarpatta / Hadapsar</option>
+            <option value="baner">Baner–Balewadi</option>
+          </select>
+        </label>
+
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Location 3</span>
+          <select id="site-3" onchange="updateComparison()" class="rounded border border-light-outline-variant bg-light-surface px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            <option value="hinjewadi">Hinjewadi Phase II</option>
+            <option value="kharadi">Kharadi EON Zone</option>
+            <option value="chakan" selected>Chakan MIDC</option>
+            <option value="magarpatta">Magarpatta / Hadapsar</option>
+            <option value="baner">Baner–Balewadi</option>
+          </select>
+        </label>
+      </section>
+
+      <!-- Clean Comparison Table -->
+      <section aria-label="Environmental comparison table" class="bg-light-surface border border-light-surface-variant rounded-md overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-light-surface-container-low border-b border-light-surface-variant">
+                <th class="py-4 px-6 font-label text-label-md text-light-on-surface-variant w-1/4" data-design-text-token="label-md">Environmental Factor</th>
+                <th id="hdr-1" class="py-4 px-6 font-title text-title-md text-light-on-surface w-1/4" data-design-text-token="title-md">Hinjewadi Phase II</th>
+                <th id="hdr-2" class="py-4 px-6 font-title text-title-md text-light-on-surface w-1/4" data-design-text-token="title-md">Kharadi EON Zone</th>
+                <th id="hdr-3" class="py-4 px-6 font-title text-title-md text-light-on-surface w-1/4" data-design-text-token="title-md">Chakan MIDC</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-light-surface-variant">
+              <tr>
+                <td class="py-4 px-6 font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Groundwater vulnerability</td>
+                <td id="gw-1" class="py-4 px-6 font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">Moderate-High (14.8 m bgl)</td>
+                <td id="gw-2" class="py-4 px-6 font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">Moderate (12.1 m bgl)</td>
+                <td id="gw-3" class="py-4 px-6 font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">High (17.6 m bgl)</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-6 font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Heat vulnerability</td>
+                <td id="heat-1" class="py-4 px-6 font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">Moderate (36.2 °C peak)</td>
+                <td id="heat-2" class="py-4 px-6 font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">High (37.8 °C peak)</td>
+                <td id="heat-3" class="py-4 px-6 font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">High (38.1 °C peak)</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-6 font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Nearby population</td>
+                <td id="pop-1" class="py-4 px-6 font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">142,000 (5 km radius)</td>
+                <td id="pop-2" class="py-4 px-6 font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">218,000 (5 km radius)</td>
+                <td id="pop-3" class="py-4 px-6 font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">64,500 (5 km radius)</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-6 font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Green-space availability</td>
+                <td id="green-1" class="py-4 px-6 font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">18.4 % (scrub &amp; river buffer)</td>
+                <td id="green-2" class="py-4 px-6 font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">11.2 % (low urban canopy)</td>
+                <td id="green-3" class="py-4 px-6 font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">14.6 % (industrial buffer)</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-6 font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Overall environmental assessment</td>
+                <td id="ass-1" class="py-4 px-6"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-risk-moderate-container text-on-risk-moderate-container font-label text-label-sm">Moderate • Hybrid cooling advised</span></td>
+                <td id="ass-2" class="py-4 px-6"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-risk-high-container text-on-risk-high-container font-label text-label-sm">Elevated • High urban exposure</span></td>
+                <td id="ass-3" class="py-4 px-6"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-risk-moderate-container text-on-risk-moderate-container font-label text-label-sm">Moderate • Water-restricted</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Action Footer -->
+      <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+        <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+          Ready to test facility size and cooling technology on a specific zone?
+        </p>
+        <a href="../what-if-simulation/WhatIfSimulation.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-tertiary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">science</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Open What-if Simulation</span>
+        </a>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const siteData = {
+      hinjewadi: {
+        name: 'Hinjewadi Phase II',
+        gw: 'Moderate-High (14.8 m bgl)',
+        heat: 'Moderate (36.2 °C peak)',
+        pop: '142,000 (5 km radius)',
+        green: '18.4 % (scrub & river buffer)',
+        badgeClass: 'bg-risk-moderate-container text-on-risk-moderate-container',
+        assessment: 'Moderate • Hybrid cooling advised'
+      },
+      kharadi: {
+        name: 'Kharadi EON Zone',
+        gw: 'Moderate (12.1 m bgl)',
+        heat: 'High (37.8 °C peak)',
+        pop: '218,000 (5 km radius)',
+        green: '11.2 % (low urban canopy)',
+        badgeClass: 'bg-risk-high-container text-on-risk-high-container',
+        assessment: 'Elevated • High urban exposure'
+      },
+      chakan: {
+        name: 'Chakan MIDC',
+        gw: 'High (17.6 m bgl)',
+        heat: 'High (38.1 °C peak)',
+        pop: '64,500 (5 km radius)',
+        green: '14.6 % (industrial buffer)',
+        badgeClass: 'bg-risk-moderate-container text-on-risk-moderate-container',
+        assessment: 'Moderate • Water-restricted'
+      },
+      magarpatta: {
+        name: 'Magarpatta / Hadapsar',
+        gw: 'Low-Moderate (10.4 m bgl)',
+        heat: 'Moderate (36.5 °C peak)',
+        pop: '195,000 (5 km radius)',
+        green: '21.0 % (planned green belt)',
+        badgeClass: 'bg-risk-low-container text-on-risk-low-container',
+        assessment: 'Favourable • Lower water stress'
+      },
+      baner: {
+        name: 'Baner–Balewadi',
+        gw: 'Moderate (13.2 m bgl)',
+        heat: 'Low-Moderate (35.4 °C peak)',
+        pop: '168,000 (5 km radius)',
+        green: '23.5 % (hill & river corridor)',
+        badgeClass: 'bg-risk-low-container text-on-risk-low-container',
+        assessment: 'Favourable • Preserve hill buffer'
+      }
+    };
+
+    function updateComparison() {
+      [1, 2, 3].forEach((idx) => {
+        const key = document.getElementById('site-' + idx).value;
+        const d = siteData[key];
+        document.getElementById('hdr-' + idx).textContent = d.name;
+        document.getElementById('gw-' + idx).textContent = d.gw;
+        document.getElementById('heat-' + idx).textContent = d.heat;
+        document.getElementById('pop-' + idx).textContent = d.pop;
+        document.getElementById('green-' + idx).textContent = d.green;
+        document.getElementById('ass-' + idx).innerHTML = `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full ${d.badgeClass} font-label text-label-sm">${d.assessment}</span>`;
+      });
+    }
+  </script>
+
+
+</body></html>
