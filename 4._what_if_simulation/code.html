@@ -1,0 +1,307 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What-if Simulation — EcoGuard AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sage-tint': '#E3F5E9',
+        'risk-low': '#1B6B46',
+        'on-risk-low': '#FFFFFF',
+        'risk-low-container': '#E3F5E9',
+        'on-risk-low-container': '#0E3727',
+        'risk-moderate': '#8A5300',
+        'on-risk-moderate': '#FFFFFF',
+        'risk-moderate-container': '#FFF0D6',
+        'on-risk-moderate-container': '#4A2B00',
+        'risk-high': '#BA1A1A',
+        'on-risk-high': '#FFFFFF',
+        'risk-high-container': '#FFDAD6',
+        'on-risk-high-container': '#690005',
+        'light-primary': '#1B4332',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D5E7DB',
+        'light-on-primary-container': '#0E3727',
+        'light-secondary': '#526259',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EBF3EC',
+        'light-on-secondary-container': '#25342C',
+        'light-tertiary': '#3F6653',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#690005',
+        'light-background': '#F9FAF6',
+        'light-on-background': '#1A1C1A',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#1A1C1A',
+        'light-surface-container-low': '#F3F4F1',
+        'light-surface-container': '#EEEEEB',
+        'light-surface-container-high': '#E5E7E3',
+        'light-surface-variant': '#DDE4DE',
+        'light-on-surface-variant': '#414844',
+        'light-outline': '#717973',
+        'light-outline-variant': '#C1C8C2',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.96px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.48px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.42px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.22px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'drawer-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'drawer-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'drawer-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Compact Top Navigation -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-surface-variant">
+      <div class="max-w-[1200px] mx-auto px-page-margin h-16 flex items-center justify-between gap-6">
+        <a href="../landing/LandingPage.html" class="inline-flex items-center gap-2.5 text-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded">
+          <span class="w-8 h-8 rounded bg-light-primary text-light-on-primary inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">eco</span>
+          </span>
+          <span class="font-headline text-title-md text-light-on-surface tracking-tight" data-design-text-token="title-md">EcoGuard AI</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="flex items-center gap-8">
+          <a href="../landing/LandingPage.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change py-1" data-design-text-token="label-lg">Home</a>
+          <a href="../explore-pune/ExplorePune.html" class="font-label text-label-lg text-light-primary border-b-2 border-light-primary py-1" data-design-text-token="label-lg">Explore</a>
+          <a href="../landing/LandingPage.html#about" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change py-1" data-design-text-token="label-lg">About</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-[1200px] w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-8">
+      <!-- Breadcrumb & Heading -->
+      <div class="flex flex-wrap items-start justify-between gap-4">
+        <div class="flex flex-col gap-2">
+          <a href="../location-detail/SelectedLocation.html" class="inline-flex items-center gap-1.5 font-label text-label-md text-light-primary hover:underline w-fit">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-md">Back to Hinjewadi Phase II</span>
+          </a>
+          <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">What-if Simulation</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+            Explore the potential environmental implications of a proposed data centre.
+          </p>
+        </div>
+
+        <span data-component-id="badge-neutral" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">info</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Illustrative Prototype Estimates</span>
+        </span>
+      </div>
+
+      <!-- Two-Column Simulation Workspace -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Left: Scenario Parameters Form -->
+        <section aria-label="Proposed data-centre parameters" class="lg:col-span-5 bg-light-surface border border-light-surface-variant rounded-md p-gutter-lg flex flex-col gap-5">
+          <div class="pb-3 border-b border-light-surface-variant">
+            <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Scenario Parameters</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Target site: Hinjewadi Phase II, Pune</p>
+          </div>
+
+          <form id="simulation-form" onsubmit="runSimulation(event)" class="flex flex-col gap-4">
+            <!-- Capacity (MW) -->
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Data-centre capacity (MW)</span>
+              <input id="sim-capacity" type="number" min="5" max="150" step="1" value="25" class="w-full rounded border border-light-outline-variant bg-light-surface px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">IT load capacity (5–150 MW)</span>
+            </label>
+
+            <!-- Daily Water Consumption -->
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Estimated daily water consumption (MLD)</span>
+              <input id="sim-water" type="number" min="0.1" max="10" step="0.1" value="1.8" class="w-full rounded border border-light-outline-variant bg-light-surface px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Million litres per day for cooling &amp; humidification</span>
+            </label>
+
+            <!-- Cooling Technology -->
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Cooling technology</span>
+              <select id="sim-cooling" class="w-full rounded border border-light-outline-variant bg-light-surface px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <option value="evaporative" selected>Evaporative Water-Cooled</option>
+                <option value="hybrid">Hybrid Liquid-Air Cooling</option>
+                <option value="air">Closed-Loop Air-Cooled</option>
+              </select>
+            </label>
+
+            <!-- Land Requirement -->
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Land requirement (Hectares)</span>
+              <input id="sim-land" type="number" min="1" max="40" step="0.5" value="4.5" class="w-full rounded border border-light-outline-variant bg-light-surface px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Total campus footprint including substations</span>
+            </label>
+
+            <div class="pt-2">
+              <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-tertiary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Run Simulation</span>
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Right: Simulation Results & Baseline Comparison -->
+        <section aria-label="Simulation results" class="lg:col-span-7 flex flex-col gap-6">
+          <!-- Key Impact Readouts -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface border border-light-surface-variant rounded-md p-gutter-lg flex flex-col gap-1.5 h-full">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Estimated Water Demand</span>
+              <p id="out-water" class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">1.80 MLD</p>
+              <span id="out-water-sub" class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">~657 million litres annually</span>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface border border-light-surface-variant rounded-md p-gutter-lg flex flex-col gap-1.5 h-full">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Potential Groundwater Pressure</span>
+              <p id="out-gw" class="font-headline text-headline-md text-risk-moderate tabular-nums" data-design-text-token="headline-md">Elevated (+18%)</p>
+              <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Projected summer aquifer draw</span>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface border border-light-surface-variant rounded-md p-gutter-lg flex flex-col gap-1.5 h-full">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Potential Heat-Related Impact</span>
+              <p id="out-heat" class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">+0.9 °C</p>
+              <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Localized exhaust &amp; surface warmth</span>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface border border-light-surface-variant rounded-md p-gutter-lg flex flex-col gap-1.5 h-full">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Energy Demand &amp; Exposed Population</span>
+              <p id="out-energy" class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">33.8 MW</p>
+              <span id="out-pop" class="font-body text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">~28,400 residents within 2 km buffer</span>
+            </article>
+          </div>
+
+          <!-- Baseline vs Simulated Scenario Comparison -->
+          <div class="bg-light-surface border border-light-surface-variant rounded-md p-gutter-lg flex flex-col gap-4">
+            <div class="flex items-center justify-between gap-4">
+              <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Baseline vs. Simulated Scenario</h2>
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Illustrative Comparison</span>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-light-surface-variant">
+                    <th class="py-2.5 pr-4 font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Indicator</th>
+                    <th class="py-2.5 px-4 font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Existing Baseline</th>
+                    <th class="py-2.5 pl-4 font-label text-label-md text-light-primary" data-design-text-token="label-md">Simulated Scenario</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-surface-variant">
+                  <tr>
+                    <td class="py-3 pr-4 font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Pre-monsoon Groundwater Depth</td>
+                    <td class="py-3 px-4 font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">14.8 m bgl</td>
+                    <td id="cmp-gw" class="py-3 pl-4 font-label text-label-lg text-light-on-surface tabular-nums" data-design-text-token="label-lg">16.1 m bgl (projected)</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 pr-4 font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Peak Ambient Temperature</td>
+                    <td class="py-3 px-4 font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">36.2 °C</td>
+                    <td id="cmp-heat" class="py-3 pl-4 font-label text-label-lg text-light-on-surface tabular-nums" data-design-text-token="label-lg">37.1 °C (local microclimate)</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 pr-4 font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Permeable Green Cover</td>
+                    <td class="py-3 px-4 font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">18.4 %</td>
+                    <td id="cmp-land" class="py-3 pl-4 font-label text-label-lg text-light-on-surface tabular-nums" data-design-text-token="label-lg">17.8 % (-4.5 ha footprint)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p class="font-body text-label-sm text-light-on-surface-variant pt-1" data-design-text-token="label-sm">
+              Note: Figures are illustrative prototype calculations designed to demonstrate relative trade-offs between cooling systems and site capacity.
+            </p>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function runSimulation(e) {
+      e.preventDefault();
+      const cap = parseFloat(document.getElementById('sim-capacity').value) || 25;
+      const water = parseFloat(document.getElementById('sim-water').value) || 1.8;
+      const cooling = document.getElementById('sim-cooling').value;
+      const land = parseFloat(document.getElementById('sim-land').value) || 4.5;
+
+      const pue = cooling === 'air' ? 1.48 : cooling === 'hybrid' ? 1.30 : 1.35;
+      const effWater = cooling === 'air' ? water * 0.15 : cooling === 'hybrid' ? water * 0.55 : water;
+      const gwIncrease = Math.round(effWater * 10);
+      const heatDelta = (cap * (cooling === 'air' ? 0.045 : 0.036)).toFixed(1);
+      const totalEnergy = (cap * pue).toFixed(1);
+      const exposedPop = Math.round(22000 + land * 1400);
+
+      document.getElementById('out-water').textContent = effWater.toFixed(2) + ' MLD';
+      document.getElementById('out-water-sub').textContent = '~' + Math.round(effWater * 365) + ' million litres annually';
+      document.getElementById('out-gw').textContent = (gwIncrease > 15 ? 'Elevated' : 'Moderate') + ' (+' + gwIncrease + '%)';
+      document.getElementById('out-heat').textContent = '+' + heatDelta + ' °C';
+      document.getElementById('out-energy').textContent = totalEnergy + ' MW';
+      document.getElementById('out-pop').textContent = '~' + exposedPop.toLocaleString() + ' residents within 2 km buffer';
+
+      document.getElementById('cmp-gw').textContent = (14.8 + effWater * 0.72).toFixed(1) + ' m bgl (projected)';
+      document.getElementById('cmp-heat').textContent = (36.2 + parseFloat(heatDelta)).toFixed(1) + ' °C (local microclimate)';
+      document.getElementById('cmp-land').textContent = Math.max(12, 18.4 - land * 0.13).toFixed(1) + ' % (-' + land.toFixed(1) + ' ha footprint)';
+    }
+  </script>
+
+
+</body></html>

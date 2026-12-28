@@ -1,0 +1,376 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Selected Location — Hinjewadi Phase II — EcoGuard AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sage-tint': '#E3F5E9',
+        'risk-low': '#1B6B46',
+        'on-risk-low': '#FFFFFF',
+        'risk-low-container': '#E3F5E9',
+        'on-risk-low-container': '#0E3727',
+        'risk-moderate': '#8A5300',
+        'on-risk-moderate': '#FFFFFF',
+        'risk-moderate-container': '#FFF0D6',
+        'on-risk-moderate-container': '#4A2B00',
+        'risk-high': '#BA1A1A',
+        'on-risk-high': '#FFFFFF',
+        'risk-high-container': '#FFDAD6',
+        'on-risk-high-container': '#690005',
+        'light-primary': '#1B4332',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D5E7DB',
+        'light-on-primary-container': '#0E3727',
+        'light-secondary': '#526259',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EBF3EC',
+        'light-on-secondary-container': '#25342C',
+        'light-tertiary': '#3F6653',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#690005',
+        'light-background': '#F9FAF6',
+        'light-on-background': '#1A1C1A',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#1A1C1A',
+        'light-surface-container-low': '#F3F4F1',
+        'light-surface-container': '#EEEEEB',
+        'light-surface-container-high': '#E5E7E3',
+        'light-surface-variant': '#DDE4DE',
+        'light-on-surface-variant': '#414844',
+        'light-outline': '#717973',
+        'light-outline-variant': '#C1C8C2',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.96px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.48px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.42px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.22px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'drawer-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'drawer-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'drawer-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Compact Top Navigation -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-surface-variant">
+      <div class="max-w-[1440px] mx-auto px-page-margin h-16 flex items-center justify-between gap-6">
+        <a href="../landing/LandingPage.html" class="inline-flex items-center gap-2.5 text-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded">
+          <span class="w-8 h-8 rounded bg-light-primary text-light-on-primary inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">eco</span>
+          </span>
+          <span class="font-headline text-title-md text-light-on-surface tracking-tight" data-design-text-token="title-md">EcoGuard AI</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="flex items-center gap-8">
+          <a href="../landing/LandingPage.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change py-1" data-design-text-token="label-lg">Home</a>
+          <a href="../explore-pune/ExplorePune.html" class="font-label text-label-lg text-light-primary border-b-2 border-light-primary py-1" data-design-text-token="label-lg">Explore</a>
+          <a href="../landing/LandingPage.html#about" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change py-1" data-design-text-token="label-lg">About</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Split Workspace: Pune Map + Location Drawer -->
+    <main class="flex-1 max-w-[1440px] w-full mx-auto px-page-margin py-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+      <!-- Left: Pune Geographical Map (~62% width) -->
+      <section aria-label="Pune map with selected location" class="lg:col-span-7 relative min-h-[680px] rounded-md border border-light-outline-variant bg-light-surface-container-low overflow-hidden">
+        <svg viewBox="0 0 900 720" class="w-full h-full min-h-[680px] object-cover block" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="900" height="720" fill="#F2F4EF"></rect>
+          <g stroke="#E5E8E2" stroke-width="1">
+            <line x1="180" y1="0" x2="180" y2="720"></line>
+            <line x1="360" y1="0" x2="360" y2="720"></line>
+            <line x1="540" y1="0" x2="540" y2="720"></line>
+            <line x1="720" y1="0" x2="720" y2="720"></line>
+            <line x1="0" y1="180" x2="900" y2="180"></line>
+            <line x1="0" y1="360" x2="900" y2="360"></line>
+            <line x1="0" y1="540" x2="900" y2="540"></line>
+          </g>
+          <!-- Mula-Mutha River -->
+          <path d="M 90 190 Q 250 255 410 305 T 650 335 T 880 355" fill="none" stroke="#B6D3DB" stroke-width="7" stroke-linecap="round"></path>
+          <path d="M 140 570 Q 320 490 450 420 T 650 335" fill="none" stroke="#B6D3DB" stroke-width="6" stroke-linecap="round"></path>
+          <!-- Arterial Roads -->
+          <g fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round">
+            <path d="M 40 100 L 260 255 L 520 370 L 820 475"></path>
+            <path d="M 520 370 L 790 275"></path>
+            <path d="M 180 265 L 220 490 L 380 670"></path>
+          </g>
+          <g fill="none" stroke="#D1D5CF" stroke-width="2" stroke-linecap="round">
+            <path d="M 40 100 L 260 255 L 520 370 L 820 475"></path>
+            <path d="M 520 370 L 790 275"></path>
+            <path d="M 180 265 L 220 490 L 380 670"></path>
+          </g>
+          <!-- Selected Site 2 km Buffer Ring -->
+          <circle cx="215" cy="275" r="72" fill="#1B4332" opacity="0.10" stroke="#1B4332" stroke-width="1.5" stroke-dasharray="4 4"></circle>
+          <text x="480" y="395" font-family="Inter, sans-serif" font-size="12" fill="#414844" font-weight="500">Shivajinagar</text>
+          <text x="340" y="190" font-family="Inter, sans-serif" font-size="12" fill="#414844" font-weight="500">Pimpri-Chinchwad</text>
+        </svg>
+
+        <!-- Highlighted Marker: Hinjewadi Phase II -->
+        <div class="absolute left-[24%] top-[38%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-1.5">
+          <span class="px-3 py-1 rounded bg-light-surface border border-light-primary text-light-primary font-label text-label-sm shadow-sm">
+            Hinjewadi Phase II
+          </span>
+          <span class="w-5 h-5 rounded-full bg-light-primary border-2 border-light-surface shadow-sm"></span>
+        </div>
+
+        <!-- Secondary Unselected Markers -->
+        <a href="../explore-pune/ExplorePune.html" class="absolute left-[76%] top-[39%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-1">
+          <span class="px-2 py-0.5 rounded bg-light-surface border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm">Kharadi EON</span>
+          <span class="w-3 h-3 rounded-full bg-light-secondary border-2 border-light-surface"></span>
+        </a>
+
+        <div class="absolute top-4 left-4 bg-light-surface border border-light-outline-variant rounded px-3 py-1.5">
+          <a href="../explore-pune/ExplorePune.html" class="inline-flex items-center gap-1.5 font-label text-label-md text-light-primary hover:underline">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-md">All Pune locations</span>
+          </a>
+        </div>
+
+        <div class="absolute bottom-3 right-4 bg-light-surface border border-light-outline-variant rounded px-2.5 py-1">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Leaflet | © OpenStreetMap contributors</span>
+        </div>
+      </section>
+
+      <!-- Right: Selected Location Side Panel / Drawer (~38% width) -->
+      <aside aria-label="Selected location environmental details" class="lg:col-span-5 bg-light-surface border border-light-surface-variant rounded-md p-gutter-lg flex flex-col justify-between gap-6">
+        <div class="flex flex-col gap-5">
+          <!-- Panel Header -->
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center gap-2">
+                <span data-component-id="badge-risk-moderate" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-risk-moderate-container text-on-risk-moderate-container">
+                  <span class="w-1.5 h-1.5 rounded-full bg-risk-moderate" aria-hidden="true"></span>
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Moderate Vulnerability</span>
+                </span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">18.5913° N, 73.7389° E</span>
+              </div>
+              <h1 class="font-headline text-headline-md text-light-on-surface mt-1" data-design-text-token="headline-md">Hinjewadi Phase II</h1>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                Mulshi Taluka • Western IT &amp; Industrial Corridor
+              </p>
+            </div>
+
+            <a href="../explore-pune/ExplorePune.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Close location panel" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+            </a>
+          </div>
+
+          <!-- Four Simple Tabs -->
+          <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="flex flex-col gap-5">
+            <div role="tablist" aria-label="Location environmental sections" class="flex items-center gap-5 border-b border-light-surface-variant overflow-x-auto">
+              <button role="tab" id="tab-overview" aria-selected="true" aria-controls="panel-overview" tabindex="0" onclick="switchTab(&#39;overview&#39;)" class="pb-2.5 border-b-2 border-light-primary text-light-primary font-label text-label-md whitespace-nowrap transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Overview</span>
+              </button>
+              <button role="tab" id="tab-environment" aria-selected="false" aria-controls="panel-environment" tabindex="-1" onclick="switchTab(&#39;environment&#39;)" class="pb-2.5 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md whitespace-nowrap transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Environment</span>
+              </button>
+              <button role="tab" id="tab-community" aria-selected="false" aria-controls="panel-community" tabindex="-1" onclick="switchTab(&#39;community&#39;)" class="pb-2.5 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md whitespace-nowrap transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Community</span>
+              </button>
+              <button role="tab" id="tab-risk" aria-selected="false" aria-controls="panel-risk" tabindex="-1" onclick="switchTab(&#39;risk&#39;)" class="pb-2.5 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md whitespace-nowrap transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Risk Assessment</span>
+              </button>
+            </div>
+
+            <!-- Tab Panel 1: Overview -->
+            <div role="tabpanel" id="panel-overview" aria-labelledby="tab-overview" tabindex="0" class="flex flex-col gap-4">
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Rapidly urbanizing peri-urban technology zone on Pune&#39;s western fringe. Seasonal groundwater drawdown and rising impervious surface cover make water-intensive cooling a primary planning consideration.
+              </p>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div class="p-3 rounded bg-light-background border border-light-surface-variant">
+                  <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Groundwater Depth</span>
+                  <p class="font-headline text-headline-md text-light-on-surface tabular-nums mt-1" data-design-text-token="headline-md">14.8 m</p>
+                  <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Pre-monsoon baseline</span>
+                </div>
+                <div class="p-3 rounded bg-light-background border border-light-surface-variant">
+                  <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Peak Summer Temp</span>
+                  <p class="font-headline text-headline-md text-light-on-surface tabular-nums mt-1" data-design-text-token="headline-md">36.2 °C</p>
+                  <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Apr–May mean max</span>
+                </div>
+                <div class="p-3 rounded bg-light-background border border-light-surface-variant">
+                  <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Green Cover (2 km)</span>
+                  <p class="font-headline text-headline-md text-light-on-surface tabular-nums mt-1" data-design-text-token="headline-md">18.4 %</p>
+                  <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Fragmented scrub &amp; hill</span>
+                </div>
+                <div class="p-3 rounded bg-light-background border border-light-surface-variant">
+                  <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Nearby Population</span>
+                  <p class="font-headline text-headline-md text-light-on-surface tabular-nums mt-1" data-design-text-token="headline-md">142,000</p>
+                  <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Within 5 km radius</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab Panel 2: Environment -->
+            <div role="tabpanel" id="panel-environment" aria-labelledby="tab-environment" tabindex="0" hidden class="flex flex-col gap-4">
+              <div class="p-4 rounded bg-light-background border border-light-surface-variant flex flex-col gap-2">
+                <div class="flex items-center justify-between">
+                  <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Groundwater Trend (Illustrative)</span>
+                  <span class="font-mono text-mono-sm text-risk-moderate tabular-nums" data-design-text-token="mono-sm">-1.4 m / 5 yr</span>
+                </div>
+                <!-- Simple Clean SVG Sparkline -->
+                <svg viewBox="0 0 320 64" class="w-full h-16 mt-1" aria-label="Groundwater depth trend chart">
+                  <polyline fill="none" stroke="#1B4332" stroke-width="2" points="10,18 75,24 140,30 205,36 270,46 310,50"></polyline>
+                  <circle cx="310" cy="50" r="3.5" fill="#1B4332"></circle>
+                </svg>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                  Basalt aquifer recharge depends heavily on June–September monsoon inflows (760 mm annual average).
+                </p>
+              </div>
+
+              <div class="flex flex-col gap-2.5">
+                <div class="flex items-center justify-between py-2 border-b border-light-surface-variant">
+                  <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Annual Rainfall</span>
+                  <span class="font-label text-label-lg text-light-on-surface tabular-nums" data-design-text-token="label-lg">760 mm</span>
+                </div>
+                <div class="flex items-center justify-between py-2 border-b border-light-surface-variant">
+                  <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Nearest Green Buffer</span>
+                  <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Mula River &amp; Baner Hill (3.1 km)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab Panel 3: Community -->
+            <div role="tabpanel" id="panel-community" aria-labelledby="tab-community" tabindex="0" hidden class="flex flex-col gap-4">
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                Adjacent residential clusters in Maan, Marunji, and Wakad rely on a mix of municipal pipelines and borewell extraction during dry summer months.
+              </p>
+              <div class="flex flex-col gap-2.5">
+                <div class="flex items-center justify-between py-2 border-b border-light-surface-variant">
+                  <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Population Density</span>
+                  <span class="font-label text-label-lg text-light-on-surface tabular-nums" data-design-text-token="label-lg">4,850 / km²</span>
+                </div>
+                <div class="flex items-center justify-between py-2 border-b border-light-surface-variant">
+                  <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Nearby Communities</span>
+                  <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Maan, Marunji, Wakad</span>
+                </div>
+                <div class="flex items-center justify-between py-2 border-b border-light-surface-variant">
+                  <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Urban Growth Rate (5 yr)</span>
+                  <span class="font-label text-label-lg text-light-on-surface tabular-nums" data-design-text-token="label-lg">+14.2 % built-up</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab Panel 4: Risk Assessment -->
+            <div role="tabpanel" id="panel-risk" aria-labelledby="tab-risk" tabindex="0" hidden class="flex flex-col gap-3">
+              <div class="p-3 rounded bg-light-background border border-light-surface-variant flex items-center justify-between">
+                <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Groundwater Vulnerability</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-risk-moderate-container text-on-risk-moderate-container font-label text-label-sm" data-design-text-token="label-sm">Moderate-High</span>
+              </div>
+              <div class="p-3 rounded bg-light-background border border-light-surface-variant flex items-center justify-between">
+                <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Heat Island Sensitivity</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-risk-moderate-container text-on-risk-moderate-container font-label text-label-sm" data-design-text-token="label-sm">Moderate</span>
+              </div>
+              <div class="p-3 rounded bg-light-background border border-light-surface-variant flex items-center justify-between">
+                <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Ecological Sensitivity</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-risk-low-container text-on-risk-low-container font-label text-label-sm" data-design-text-token="label-sm">Low-Moderate</span>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface-variant pt-1" data-design-text-token="body-md">
+                Key driver: High summer water demand from existing commercial campuses competes with local aquifer recovery. Closed-loop or hybrid cooling is recommended.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contextual Actions Footer -->
+        <div class="pt-4 border-t border-light-surface-variant flex flex-col gap-3">
+          <a href="../what-if-simulation/WhatIfSimulation.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-tertiary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">science</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">What-if Simulation</span>
+          </a>
+
+          <a href="../site-comparison/SiteComparison.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-light-surface text-light-primary border border-light-outline-variant hover:bg-light-secondary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">compare_arrows</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Compare with Other Sites</span>
+          </a>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    function switchTab(tabKey) {
+      const keys = ['overview', 'environment', 'community', 'risk'];
+      keys.forEach((k) => {
+        const tab = document.getElementById('tab-' + k);
+        const panel = document.getElementById('panel-' + k);
+        const isActive = k === tabKey;
+        tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        tab.setAttribute('tabindex', isActive ? '0' : '-1');
+        if (isActive) {
+          tab.classList.add('border-light-primary', 'text-light-primary');
+          tab.classList.remove('border-transparent', 'text-light-on-surface-variant');
+          panel.removeAttribute('hidden');
+        } else {
+          tab.classList.remove('border-light-primary', 'text-light-primary');
+          tab.classList.add('border-transparent', 'text-light-on-surface-variant');
+          panel.setAttribute('hidden', '');
+        }
+      });
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,90 @@
+@import 'leaflet/dist/leaflet.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Primary Brand & Surfaces (RGB channels for Tailwind alpha support) */
+  --color-brand-navy: 23 43 58;          /* #172B3A */
+  --color-brand-navy-soft: 235 240 244;  /* #EBF0F4 */
+  --color-brand-teal: 21 157 152;        /* #159D98 */
+  --color-brand-teal-hover: 17 130 126;  /* #11827E */
+  --color-brand-teal-soft: 229 245 244;  /* #E5F5F4 */
+  --color-brand-teal-deep: 14 102 99;    /* #0E6663 */
+  --color-surface-bg: 247 248 246;       /* #F7F8F6 */
+  --color-surface-card: 255 255 255;     /* #FFFFFF */
+
+  /* Environmental Domain Accents */
+  --color-env-water: 57 152 213;         /* #3998D5 */
+  --color-env-water-soft: 235 245 252;   /* #EBF5FC */
+  --color-env-water-deep: 30 100 145;    /* #1E6491 */
+
+  --color-env-vegetation: 87 150 107;    /* #57966B */
+  --color-env-vegetation-soft: 237 245 239; /* #EDF5EF */
+  --color-env-vegetation-deep: 50 95 65; /* #325F41 */
+
+  --color-env-climate: 229 163 59;       /* #E5A33B */
+  --color-env-climate-soft: 253 245 231; /* #FDF5E7 */
+  --color-env-climate-deep: 138 93 18;   /* #8A5D12 */
+
+  --color-env-community: 129 115 181;    /* #8173B5 */
+  --color-env-community-soft: 242 240 249; /* #F2F0F9 */
+  --color-env-community-deep: 78 67 122; /* #4E437A */
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-light-background text-light-on-background font-body antialiased;
+  }
+}
+
+/* Minimal thin-stroke line icon rendering */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+/* Refined minimalist styling for React Leaflet map container */
+.ecoguard-leaflet-map {
+  background-color: #F2F4F1;
+  font-family: 'Manrope', sans-serif;
+}
+
+/* Soft neutral cartographic treatment for OpenStreetMap tiles to match EcoGuard AI palette */
+.ecoguard-leaflet-map .leaflet-tile-pane {
+  filter: saturate(0.58) contrast(0.95) brightness(1.03);
+}
+
+.ecoguard-site-marker {
+  background: transparent;
+  border: none;
+}
+
+.ecoguard-leaflet-map .leaflet-tooltip {
+  background-color: #FFFFFF;
+  border: 1px solid #CDD5D1;
+  border-radius: 6px;
+  color: #172B3A;
+  font-family: 'Manrope', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  box-shadow: 0 4px 16px rgba(23, 43, 58, 0.08);
+  padding: 6px 10px;
+}
+
+.ecoguard-leaflet-map .leaflet-tooltip-top::before {
+  border-top-color: #CDD5D1;
+}

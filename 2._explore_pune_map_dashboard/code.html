@@ -1,0 +1,382 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore Pune — EcoGuard AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sage-tint': '#E3F5E9',
+        'risk-low': '#1B6B46',
+        'on-risk-low': '#FFFFFF',
+        'risk-low-container': '#E3F5E9',
+        'on-risk-low-container': '#0E3727',
+        'risk-moderate': '#8A5300',
+        'on-risk-moderate': '#FFFFFF',
+        'risk-moderate-container': '#FFF0D6',
+        'on-risk-moderate-container': '#4A2B00',
+        'risk-high': '#BA1A1A',
+        'on-risk-high': '#FFFFFF',
+        'risk-high-container': '#FFDAD6',
+        'on-risk-high-container': '#690005',
+        'light-primary': '#1B4332',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D5E7DB',
+        'light-on-primary-container': '#0E3727',
+        'light-secondary': '#526259',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EBF3EC',
+        'light-on-secondary-container': '#25342C',
+        'light-tertiary': '#3F6653',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#690005',
+        'light-background': '#F9FAF6',
+        'light-on-background': '#1A1C1A',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#1A1C1A',
+        'light-surface-container-low': '#F3F4F1',
+        'light-surface-container': '#EEEEEB',
+        'light-surface-container-high': '#E5E7E3',
+        'light-surface-variant': '#DDE4DE',
+        'light-on-surface-variant': '#414844',
+        'light-outline': '#717973',
+        'light-outline-variant': '#C1C8C2',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.96px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.48px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.42px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.22px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'drawer-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'drawer-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'drawer-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Compact Top Navigation -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-surface-variant">
+      <div class="max-w-[1440px] mx-auto px-page-margin h-16 flex items-center justify-between gap-6">
+        <a href="../landing/LandingPage.html" class="inline-flex items-center gap-2.5 text-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded">
+          <span class="w-8 h-8 rounded bg-light-primary text-light-on-primary inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">eco</span>
+          </span>
+          <span class="font-headline text-title-md text-light-on-surface tracking-tight" data-design-text-token="title-md">EcoGuard AI</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="flex items-center gap-8">
+          <a href="../landing/LandingPage.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change py-1" data-design-text-token="label-lg">Home</a>
+          <a href="ExplorePune.html" class="font-label text-label-lg text-light-primary border-b-2 border-light-primary py-1" data-design-text-token="label-lg">Explore</a>
+          <a href="../landing/LandingPage.html#about" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change py-1" data-design-text-token="label-lg">About</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Dashboard Content -->
+    <main class="flex-1 max-w-[1440px] w-full mx-auto px-page-margin py-gutter-lg flex flex-col gap-5">
+      <!-- Header Strip -->
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div class="flex flex-col gap-1">
+          <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Explore Pune</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+            Select a location to explore its environmental conditions.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <a href="../site-comparison/SiteComparison.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-light-surface text-light-primary border border-light-outline-variant hover:bg-light-secondary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">compare_arrows</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Compare Sites</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Primary Interactive Pune Map (~75% viewport centrepiece) -->
+      <section aria-label="Interactive Pune environmental map" class="relative w-full min-h-[680px] rounded-md border border-light-outline-variant bg-light-surface-container-low overflow-hidden">
+        <!-- Leaflet-style Map Canvas -->
+        <div id="pune-map-canvas" class="relative w-full min-h-[680px] select-none overflow-hidden">
+          <!-- Cartographic Base SVG (Pune Rivers, Roads, Ward Boundaries, Green Reserves) -->
+          <svg viewBox="0 0 1200 720" class="w-full h-[680px] object-cover block" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <!-- Base Land -->
+            <rect width="1200" height="720" fill="#F2F4EF"></rect>
+            <!-- Subtle Grid Tiles -->
+            <g stroke="#E5E8E2" stroke-width="1">
+              <line x1="200" y1="0" x2="200" y2="720"></line>
+              <line x1="400" y1="0" x2="400" y2="720"></line>
+              <line x1="600" y1="0" x2="600" y2="720"></line>
+              <line x1="800" y1="0" x2="800" y2="720"></line>
+              <line x1="1000" y1="0" x2="1000" y2="720"></line>
+              <line x1="0" y1="180" x2="1200" y2="180"></line>
+              <line x1="0" y1="360" x2="1200" y2="360"></line>
+              <line x1="0" y1="540" x2="1200" y2="540"></line>
+            </g>
+
+            <!-- Ward / Zone Boundaries -->
+            <g fill="none" stroke="#C8D0C9" stroke-width="1.5" stroke-dasharray="5 5">
+              <path d="M 140 160 L 380 140 L 420 340 L 210 380 Z"></path>
+              <path d="M 380 140 L 680 110 L 720 320 L 420 340 Z"></path>
+              <path d="M 680 110 L 980 170 L 960 390 L 720 320 Z"></path>
+              <path d="M 420 340 L 720 320 L 760 540 L 390 560 Z"></path>
+              <path d="M 720 320 L 960 390 L 990 590 L 760 540 Z"></path>
+            </g>
+
+            <!-- Parks and Green Spaces Layer (Toggled via Layer Control) -->
+            <g id="layer-parks" hidden>
+              <!-- Vetal Tekdi / Pashan Hill -->
+              <path d="M 350 320 Q 410 290 445 345 Q 420 400 365 385 Z" fill="#B8DEC7" stroke="#1B6B46" stroke-width="1.5" opacity="0.85"></path>
+              <!-- Baner Hill Reserve -->
+              <path d="M 270 250 Q 320 230 340 275 Q 305 305 265 285 Z" fill="#B8DEC7" stroke="#1B6B46" stroke-width="1.5" opacity="0.85"></path>
+              <!-- Empress Garden & Koregaon Park Belt -->
+              <path d="M 695 365 Q 755 345 775 390 Q 735 420 690 400 Z" fill="#B8DEC7" stroke="#1B6B46" stroke-width="1.5" opacity="0.85"></path>
+              <!-- Taljai Forest Park -->
+              <path d="M 520 510 Q 590 490 610 555 Q 555 585 505 550 Z" fill="#B8DEC7" stroke="#1B6B46" stroke-width="1.5" opacity="0.85"></path>
+            </g>
+
+            <!-- Population Distribution Layer (Toggled via Layer Control) -->
+            <g id="layer-population" hidden>
+              <circle cx="575" cy="365" r="78" fill="#526259" opacity="0.18"></circle>
+              <circle cx="575" cy="365" r="42" fill="#526259" opacity="0.22"></circle>
+              <circle cx="430" cy="210" r="65" fill="#526259" opacity="0.16"></circle>
+              <circle cx="835" cy="295" r="56" fill="#526259" opacity="0.16"></circle>
+              <circle cx="835" cy="465" r="62" fill="#526259" opacity="0.18"></circle>
+              <circle cx="240" cy="275" r="48" fill="#526259" opacity="0.14"></circle>
+            </g>
+
+            <!-- Climate / Heat Zone Layer (Toggled via Layer Control) -->
+            <g id="layer-climate" hidden>
+              <circle cx="585" cy="360" r="95" fill="#D97706" opacity="0.14" stroke="#8A5300" stroke-width="1" stroke-dasharray="4 4"></circle>
+              <circle cx="835" cy="295" r="72" fill="#D97706" opacity="0.13" stroke="#8A5300" stroke-width="1" stroke-dasharray="4 4"></circle>
+              <circle cx="235" cy="285" r="68" fill="#D97706" opacity="0.11" stroke="#8A5300" stroke-width="1" stroke-dasharray="4 4"></circle>
+              <circle cx="620" cy="115" r="64" fill="#D97706" opacity="0.13" stroke="#8A5300" stroke-width="1" stroke-dasharray="4 4"></circle>
+            </g>
+
+            <!-- Mula-Mutha River Network & Khadakwasla Reservoir -->
+            <path d="M 110 610 Q 170 570 215 585 Q 245 610 190 645 Q 130 650 110 610 Z" fill="#CFE3E8" stroke="#8BB5C0" stroke-width="1.5"></path>
+            <path d="M 180 200 Q 320 260 470 305 T 665 335 T 920 350 T 1140 385" fill="none" stroke="#B6D3DB" stroke-width="7" stroke-linecap="round"></path>
+            <path d="M 210 580 Q 370 500 505 425 T 665 335" fill="none" stroke="#B6D3DB" stroke-width="6" stroke-linecap="round"></path>
+
+            <!-- Arterial Highways & Major Pune Roads -->
+            <g fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round">
+              <path d="M 60 110 L 290 250 L 555 370 L 840 470 L 1140 560"></path>
+              <path d="M 555 370 L 835 280 L 1120 185"></path>
+              <path d="M 555 370 L 615 110 L 660 20"></path>
+              <path d="M 210 270 L 250 490 L 420 670"></path>
+            </g>
+            <g fill="none" stroke="#D1D5CF" stroke-width="2" stroke-linecap="round">
+              <path d="M 60 110 L 290 250 L 555 370 L 840 470 L 1140 560"></path>
+              <path d="M 555 370 L 835 280 L 1120 185"></path>
+              <path d="M 555 370 L 615 110 L 660 20"></path>
+              <path d="M 210 270 L 250 490 L 420 670"></path>
+            </g>
+
+            <!-- Neighbourhood Labels -->
+            <g font-family="Inter, sans-serif" font-size="12" fill="#414844" font-weight="500">
+              <text x="530" y="395">Shivajinagar</text>
+              <text x="395" y="195">Pimpri-Chinchwad</text>
+              <text x="355" y="475">Kothrud</text>
+              <text x="145" y="665" font-size="11" fill="#526259">Khadakwasla</text>
+              <text x="680" y="318" font-size="11" fill="#526259">Mula-Mutha River</text>
+            </g>
+
+            <!-- Groundwater Monitoring Stations Layer (Default ON) -->
+            <g id="layer-groundwater">
+              <g transform="translate(265, 295)">
+                <circle cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#1B6B46" stroke-width="2.5"></circle>
+                <circle cx="0" cy="0" r="2" fill="#1B6B46"></circle>
+              </g>
+              <g transform="translate(465, 225)">
+                <circle cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#1B6B46" stroke-width="2.5"></circle>
+                <circle cx="0" cy="0" r="2" fill="#1B6B46"></circle>
+              </g>
+              <g transform="translate(640, 145)">
+                <circle cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#1B6B46" stroke-width="2.5"></circle>
+                <circle cx="0" cy="0" r="2" fill="#1B6B46"></circle>
+              </g>
+              <g transform="translate(805, 315)">
+                <circle cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#1B6B46" stroke-width="2.5"></circle>
+                <circle cx="0" cy="0" r="2" fill="#1B6B46"></circle>
+              </g>
+              <g transform="translate(845, 485)">
+                <circle cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#1B6B46" stroke-width="2.5"></circle>
+                <circle cx="0" cy="0" r="2" fill="#1B6B46"></circle>
+              </g>
+            </g>
+          </svg>
+
+          <!-- Interactive Location Markers -->
+          <a href="../location-detail/SelectedLocation.html" class="absolute left-[18%] top-[36%] -translate-x-1/2 -translate-y-1/2 group flex flex-col items-center gap-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary rounded">
+            <span class="px-2.5 py-1 rounded bg-light-surface border border-light-outline-variant text-light-on-surface font-label text-label-sm shadow-sm group-hover:border-light-primary group-hover:text-light-primary transition-colors duration-state-change">
+              Hinjewadi Phase II
+            </span>
+            <span class="w-4 h-4 rounded-full bg-light-primary border-2 border-light-surface shadow-sm group-hover:scale-110 transition-transform duration-state-change"></span>
+          </a>
+
+          <a href="../location-detail/SelectedLocation.html?site=kharadi" class="absolute left-[69%] top-[39%] -translate-x-1/2 -translate-y-1/2 group flex flex-col items-center gap-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary rounded">
+            <span class="px-2.5 py-1 rounded bg-light-surface border border-light-outline-variant text-light-on-surface font-label text-label-sm shadow-sm group-hover:border-light-primary group-hover:text-light-primary transition-colors duration-state-change">
+              Kharadi EON Zone
+            </span>
+            <span class="w-4 h-4 rounded-full bg-light-primary border-2 border-light-surface shadow-sm group-hover:scale-110 transition-transform duration-state-change"></span>
+          </a>
+
+          <a href="../location-detail/SelectedLocation.html?site=chakan" class="absolute left-[51%] top-[16%] -translate-x-1/2 -translate-y-1/2 group flex flex-col items-center gap-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary rounded">
+            <span class="px-2.5 py-1 rounded bg-light-surface border border-light-outline-variant text-light-on-surface font-label text-label-sm shadow-sm group-hover:border-light-primary group-hover:text-light-primary transition-colors duration-state-change">
+              Chakan MIDC
+            </span>
+            <span class="w-4 h-4 rounded-full bg-light-primary border-2 border-light-surface shadow-sm group-hover:scale-110 transition-transform duration-state-change"></span>
+          </a>
+
+          <a href="../location-detail/SelectedLocation.html?site=magarpatta" class="absolute left-[70%] top-[64%] -translate-x-1/2 -translate-y-1/2 group flex flex-col items-center gap-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary rounded">
+            <span class="px-2.5 py-1 rounded bg-light-surface border border-light-outline-variant text-light-on-surface font-label text-label-sm shadow-sm group-hover:border-light-primary group-hover:text-light-primary transition-colors duration-state-change">
+              Magarpatta / Hadapsar
+            </span>
+            <span class="w-4 h-4 rounded-full bg-light-primary border-2 border-light-surface shadow-sm group-hover:scale-110 transition-transform duration-state-change"></span>
+          </a>
+
+          <a href="../location-detail/SelectedLocation.html?site=baner" class="absolute left-[29%] top-[44%] -translate-x-1/2 -translate-y-1/2 group flex flex-col items-center gap-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary rounded">
+            <span class="px-2.5 py-1 rounded bg-light-surface border border-light-outline-variant text-light-on-surface font-label text-label-sm shadow-sm group-hover:border-light-primary group-hover:text-light-primary transition-colors duration-state-change">
+              Baner–Balewadi
+            </span>
+            <span class="w-4 h-4 rounded-full bg-light-primary border-2 border-light-surface shadow-sm group-hover:scale-110 transition-transform duration-state-change"></span>
+          </a>
+
+          <!-- Leaflet-style Zoom Controls (Top Left) -->
+          <div class="absolute top-4 left-4 z-10 flex flex-col bg-light-surface border border-light-outline-variant rounded overflow-hidden">
+            <button type="button" onclick="adjustZoom(1)" aria-label="Zoom in" class="w-9 h-9 inline-flex items-center justify-center text-light-on-surface hover:bg-light-surface-container-low border-b border-light-surface-variant transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            </button>
+            <button type="button" onclick="adjustZoom(-1)" aria-label="Zoom out" class="w-9 h-9 inline-flex items-center justify-center text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">remove</span>
+            </button>
+          </div>
+
+          <!-- Small, Unobtrusive Map Layer Control (Top Right) -->
+          <aside aria-label="Map environmental layers" class="absolute top-4 right-4 z-10 w-64 bg-light-surface border border-light-outline-variant rounded-md p-gutter-md">
+            <div class="flex items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-light-surface-variant">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Map Layers</span>
+              <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant" aria-hidden="true">layers</span>
+            </div>
+
+            <div class="flex flex-col gap-2.5">
+              <label class="flex items-center gap-2.5 cursor-pointer">
+                <input type="checkbox" checked onchange="toggleMapLayer(&#39;layer-groundwater&#39;, this.checked)" class="rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+                <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Groundwater stations</span>
+              </label>
+
+              <label class="flex items-center gap-2.5 cursor-pointer">
+                <input type="checkbox" onchange="toggleMapLayer(&#39;layer-population&#39;, this.checked)" class="rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+                <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Population distribution</span>
+              </label>
+
+              <label class="flex items-center gap-2.5 cursor-pointer">
+                <input type="checkbox" onchange="toggleMapLayer(&#39;layer-parks&#39;, this.checked)" class="rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+                <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Parks &amp; green spaces</span>
+              </label>
+
+              <label class="flex items-center gap-2.5 cursor-pointer">
+                <input type="checkbox" onchange="toggleMapLayer(&#39;layer-climate&#39;, this.checked)" class="rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+                <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Climate information</span>
+              </label>
+            </div>
+          </aside>
+
+          <!-- Scale Bar & Leaflet/OSM Attribution (Bottom) -->
+          <div class="absolute bottom-3 left-4 z-10 flex items-center gap-2 bg-light-surface border border-light-outline-variant rounded px-2.5 py-1">
+            <div class="w-12 h-1 border-b-2 border-l-2 border-r-2 border-light-on-surface-variant"></div>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">5 km</span>
+          </div>
+
+          <div class="absolute bottom-3 right-4 z-10 bg-light-surface border border-light-outline-variant rounded px-2.5 py-1">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
+              Leaflet | © OpenStreetMap contributors • Illustrative Pune GIS Layer
+            </span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    function toggleMapLayer(layerId, visible) {
+      const layer = document.getElementById(layerId);
+      if (layer) {
+        if (visible) {
+          layer.removeAttribute('hidden');
+        } else {
+          layer.setAttribute('hidden', '');
+        }
+      }
+    }
+
+    let currentZoom = 1;
+    function adjustZoom(delta) {
+      currentZoom = Math.min(1.24, Math.max(0.92, currentZoom + delta * 0.08));
+      const svg = document.querySelector('#pune-map-canvas svg');
+      if (svg) {
+        svg.style.transform = `scale(${currentZoom})`;
+        svg.style.transformOrigin = 'center center';
+        svg.style.transition = 'transform 150ms ease-out';
+      }
+    }
+  </script>
+
+
+</body></html>
