@@ -1,4 +1,4 @@
-@import 'leaflet/dist/leaflet.css';
+@import 'maplibre-gl/dist/maplibre-gl.css';
 
 @tailwind base;
 @tailwind components;
@@ -57,23 +57,17 @@
   vertical-align: middle;
 }
 
-/* Refined minimalist styling for React Leaflet map container */
-.ecoguard-leaflet-map {
+/* Refined minimalist styling for MapLibre GL JS 3D map container */
+.ecoguard-maplibre-canvas {
   background-color: #F2F4F1;
   font-family: 'Manrope', sans-serif;
 }
 
-/* Soft neutral cartographic treatment for OpenStreetMap tiles to match EcoGuard AI palette */
-.ecoguard-leaflet-map .leaflet-tile-pane {
-  filter: saturate(0.58) contrast(0.95) brightness(1.03);
+.ecoguard-maplibre-canvas .maplibregl-canvas {
+  outline: none;
 }
 
-.ecoguard-site-marker {
-  background: transparent;
-  border: none;
-}
-
-.ecoguard-leaflet-map .leaflet-tooltip {
+.ecoguard-maplibre-popup .maplibregl-popup-content {
   background-color: #FFFFFF;
   border: 1px solid #CDD5D1;
   border-radius: 6px;
@@ -81,10 +75,10 @@
   font-family: 'Manrope', sans-serif;
   font-size: 12px;
   font-weight: 500;
-  box-shadow: 0 4px 16px rgba(23, 43, 58, 0.08);
+  box-shadow: 0 4px 16px rgba(23, 43, 58, 0.1);
   padding: 6px 10px;
 }
 
-.ecoguard-leaflet-map .leaflet-tooltip-top::before {
-  border-top-color: #CDD5D1;
+.ecoguard-maplibre-popup .maplibregl-popup-tip {
+  border-top-color: #FFFFFF;
 }

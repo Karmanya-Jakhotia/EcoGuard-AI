@@ -13,6 +13,8 @@ export function ExplorePune() {
     population: false,
     parks: false,
     climate: false,
+    terrain3d: true,
+    buildings3d: true,
   });
 
   useEffect(() => {
@@ -30,13 +32,13 @@ export function ExplorePune() {
         <div className="flex flex-wrap items-end justify-between gap-4 pb-3 border-b border-light-surface-variant">
           <div className="flex flex-col gap-1">
             <span className="font-mono text-[11px] uppercase tracking-wider text-brand-teal-deep">
-              Regional GIS Workspace • Illustrative Baselines
+              Regional 3D GIS Workspace • Illustrative Baselines
             </span>
             <h1 className="font-headline text-headline-lg text-brand-navy">
               Explore Pune
             </h1>
             <p className="font-body text-body-md text-light-on-surface-variant">
-              Select a location to explore its environmental conditions.
+              Select a location to explore its environmental conditions. Right-click or Ctrl+drag to tilt in 3D.
             </p>
           </div>
 
@@ -53,7 +55,7 @@ export function ExplorePune() {
           </div>
         </div>
 
-        {/* Primary Interactive Pune Map (~75% viewport centrepiece) */}
+        {/* Primary Interactive 3D Pune Map (~75% viewport centrepiece) */}
         <section
           aria-label="Interactive Pune environmental map"
           className="relative w-full min-h-[680px] rounded-md border border-light-outline-variant bg-light-surface-container-low shadow-card overflow-hidden"
@@ -153,6 +155,52 @@ export function ExplorePune() {
                   className="w-2.5 h-2.5 rounded-full bg-env-climate shrink-0"
                   aria-hidden="true"
                 />
+              </label>
+            </div>
+
+            {/* 3D Terrain & Building Extrusion Controls */}
+            <div className="mt-3 pt-2.5 border-t border-light-surface-variant flex flex-col gap-2">
+              <span className="font-mono text-[10px] uppercase tracking-wider text-light-on-surface-variant">
+                3D Elevation &amp; Structures
+              </span>
+              <label className="flex items-center justify-between gap-2.5 cursor-pointer">
+                <span className="flex items-center gap-2.5">
+                  <input
+                    type="checkbox"
+                    checked={layers.terrain3d ?? true}
+                    onChange={() => toggleLayer('terrain3d')}
+                    className="rounded border-light-outline-variant text-light-primary focus:ring-light-primary"
+                  />
+                  <span className="font-body text-body-md text-brand-navy">
+                    3D Terrain elevation
+                  </span>
+                </span>
+                <span
+                  className="material-symbols-outlined text-[15px] text-brand-teal"
+                  aria-hidden="true"
+                >
+                  terrain
+                </span>
+              </label>
+
+              <label className="flex items-center justify-between gap-2.5 cursor-pointer">
+                <span className="flex items-center gap-2.5">
+                  <input
+                    type="checkbox"
+                    checked={layers.buildings3d ?? true}
+                    onChange={() => toggleLayer('buildings3d')}
+                    className="rounded border-light-outline-variant text-light-primary focus:ring-light-primary"
+                  />
+                  <span className="font-body text-body-md text-brand-navy">
+                    3D Building extrusion
+                  </span>
+                </span>
+                <span
+                  className="material-symbols-outlined text-[15px] text-brand-navy"
+                  aria-hidden="true"
+                >
+                  apartment
+                </span>
               </label>
             </div>
 
